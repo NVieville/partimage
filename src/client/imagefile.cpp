@@ -288,7 +288,7 @@ void CImage::writeSplit()
 void CImage::write(void *vBuf, DWORD dwLength, bool bUpdateCRC)
 {
   static QWORD qwCount = 0LL;
-  static QWORD qwTotalBytes = 0LL;
+  static QWORD qwTotalBytes __attribute__ ((used));
   QWORD qwFreeSpace; //, qwCurrentSize;
   char *cBuf;
   DWORD dwRes;
@@ -297,6 +297,7 @@ void CImage::write(void *vBuf, DWORD dwLength, bool bUpdateCRC)
 
   showDebug(3, "begin of ci::write for %ld (bUpdateCRC = %d)\n", dwLength, bUpdateCRC);
 
+  qwTotalBytes = 0LL;
   cBuf = (char*) vBuf;
 
   if (bUpdateCRC)
